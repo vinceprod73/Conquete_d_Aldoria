@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conquête d’Aldoria — Version Améliorée</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10141c;--pn:#1a2030;--tx:#e8ecf4;--mu:#8d97ad;--ac:#e0b84c;--ln:#38425a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif}
+body{padding:8px;max-width:760px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#hud{font-size:13px;color:var(--mu);width:100%}
+button{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;margin:3px 2px}
+button:disabled{opacity:.4}
+button.pr{background:var(--ac);color:#111;border:0;font-weight:700}
+#map{width:100%;max-height:52vh;background:var(--pn);border-radius:14px;margin-top:6px}
+#pn{background:var(--pn);border-radius:12px;padding:10px;margin-top:6px;min-height:58px}
+#lg{font-size:13px;color:var(--mu);margin:6px 0;min-height:70px}
+#end{width:100%;font-weight:700;padding:13px}
+footer{text-align:center;font-size:12px;color:var(--mu);margin:10px 0}
+#m{display:none;position:fixed;inset:0;background:#000a;align-items:center;justify-content:center;padding:16px;z-index:9}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px;max-width:420px;width:100%;max-height:80vh;overflow:auto}
+.card button{display:block;width:100%;text-align:left}
+.card h3{margin:0 0 8px}
+#ts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ac);color:#111;padding:9px 16px;border-radius:20px;font-weight:700;display:none;z-index:10}
+:root{--bg:#070b14;--pn:#111a2c;--tx:#f2f5fb;--mu:#a6b1c4;--ac:#f2cf72;--ln:#67552a}
+body{max-width:1100px;padding:14px 20px;background:radial-gradient(ellipse at 50% -10%,#2a3b5d,#0a1020 52%,#050810 100%) fixed;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+header b{font:800 21px 'Cinzel',Georgia,serif;letter-spacing:2px;background:linear-gradient(#fff2c2,#e0a93a);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{background:linear-gradient(145deg,#293b5c,#131d32);border:1px solid #82703d;box-shadow:inset 0 1px #ffffff22,0 4px 12px #0008;font-family:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:not(:disabled):hover{transform:translateY(-1px);border-color:#f2cf72;box-shadow:inset 0 1px #ffffff33,0 0 14px #f2cf7244}
+button:focus-visible{outline:2px solid #f2cf72;outline-offset:2px}
+button.pr{background:linear-gradient(#ffd976,#c48a1e);color:#2a1a00;letter-spacing:2px;font-family:'Cinzel',Georgia,serif}
+#map{border:1px solid #b3944b;border-radius:18px;box-shadow:0 0 0 1px #e6ca7933,0 14px 50px #000b,0 0 30px #7196d322;max-height:64vh}
+#mw{border-radius:18px;background:radial-gradient(ellipse at 50% 48%,#162842 0,#0b1425 66%,#070b14 100%);box-shadow:0 18px 56px #0009,inset 0 0 0 1px #d4b96a66}
+#pn,.card{background:linear-gradient(145deg,#192741ee,#0c1424f5);backdrop-filter:blur(14px);border:1px solid #b3944b99;box-shadow:inset 0 0 28px #0008,0 14px 42px #0008}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font:600 11px system-ui,sans-serif;color:#dce5f4}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px currentColor}
+#hand{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 6px;margin-top:4px}
+.cd{flex:0 0 94px;height:134px;border-radius:10px;padding:6px 4px;text-align:center;border:2px solid;background:linear-gradient(160deg,#27355a,#0d1424);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s;box-shadow:0 4px 10px #000a}
+.cd:active,.cd:hover{transform:translateY(-7px) scale(1.04)}
+.cd i{font-size:36px;font-style:normal;filter:drop-shadow(0 0 8px #ffd76a)}
+.cd b{font:800 11px 'Cinzel',Georgia,serif;color:#ffe9a8}.cd small{font-size:10px;line-height:1.15;color:#c4cbe0}
+.c0{border-color:#9aa3b8}.c1{border-color:#4aa3ff;box-shadow:0 0 10px #4aa3ff77}.c2{border-color:#ffb02e;box-shadow:0 0 16px #ffb02eaa}
+.tg{stroke-dasharray:6 4;animation:d 1s linear infinite}@keyframes d{to{stroke-dashoffset:-20}}
+.sel{filter:drop-shadow(0 0 8px #ffd76a)}
+.shk{animation:sk .35s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bar{height:9px;border-radius:5px;background:#0008;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:linear-gradient(#ffd976,#c48a1e)}.bar.e i{background:linear-gradient(#f26a5e,#8a1a1a)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#000c 100%)}
+#hud{background:linear-gradient(110deg,#1b2b47,#101827);border:1px solid #b3944b99;border-radius:10px;padding:8px 12px;color:#ffe9a8;box-shadow:inset 0 1px #ffffff12,0 5px 18px #0006}
+#mw{position:relative}
+#sl{position:absolute;inset:6px 0 0;pointer-events:none;overflow:hidden;border-radius:14px}
+#sl i{position:absolute;top:-24px;font-style:normal;opacity:.8;color:#fff;animation:fl linear infinite}
+#sl.s1 i{color:#ffe08a}
+@keyframes fl{to{transform:translate(40px,440px) rotate(300deg)}}
+#sl b{position:absolute;left:-70px;font-size:46px;opacity:.16;animation:dr 55s linear infinite}
+@keyframes dr{to{transform:translateX(760px)}}
+#sl.s0{background:#7fd37a14}#sl.s1{background:#ffcf5c18}#sl.s2{background:#ff8a3a1a}#sl.s3{background:#a9c8ff22}
+.cp{animation:gl 2s infinite alternate}.om{animation:go 1.4s infinite alternate}
+@keyframes gl{to{filter:drop-shadow(0 0 7px #ffd76a)}}@keyframes go{to{filter:drop-shadow(0 0 9px #25c9a0)}}
+.card{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.ttl{animation:tt 2s ease-out}@keyframes tt{from{letter-spacing:14px;opacity:0}}
+.bs{display:flex;align-items:center;justify-content:space-between;border-radius:10px;padding:10px 6px;margin:8px 0;border:1px solid #7a6320;box-shadow:inset 0 0 30px #000a;font-size:22px;overflow:hidden}
+.ar{flex:1;line-height:1.5;word-break:break-all}.ar.l{animation:adl .6s ease-out}.ar.r{text-align:right;animation:adr .6s ease-out}
+.vs{font-size:30px;padding:0 6px;animation:pl 1s infinite alternate}
+@keyframes adl{from{transform:translateX(-50px);opacity:0}}@keyframes adr{from{transform:translateX(50px);opacity:0}}@keyframes pl{to{transform:scale(1.25)}}
+.pact{border-color:#c0392b!important;box-shadow:0 0 14px #c0392bcc!important}
+.ttl{font:800 26px 'Cinzel',Georgia,serif;text-align:center;letter-spacing:3px;color:#ffe9a8;margin:4px 0 10px}
+#fx{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:11;pointer-events:none;font:900 44px 'Cinzel',Georgia,serif;letter-spacing:4px;text-shadow:0 0 30px currentColor,0 4px 0 #000}
+#fx.on{display:flex;animation:z 1.3s ease-out forwards}@keyframes z{0%{opacity:0;transform:scale(2.2)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.95)}}
+#mw{position:relative;isolation:isolate}
+#globe3d{position:absolute;left:0;top:6px;width:100%;height:calc(100% - 6px);display:none;border-radius:18px;touch-action:none;cursor:grab;z-index:2}
+#globe3d.grabbing{cursor:grabbing}
+#sl{z-index:3}
+</style></head><body>
+<header><b>CONQUÊTE D’ALDORIA</b>
+<div><button onclick="shop()">🏛️ Cour</button><button onclick="ach()">🏆</button><button onclick="story(S.ch)">📜</button><button onclick="snd()" id="sb">🔊</button><button onclick="guide(0)">❓ Aide</button></div>
+<div id="hud"></div></header>
+<div id="mw"><svg id="map" viewBox="0 0 600 400"></svg><canvas id="globe3d" aria-label="Globe 3D interactif"></canvas><div id="sl"></div></div>
+<section id="pn"></section><div id="hand"></div>
+<div id="lg"></div>
+<button id="end" class="pr" onclick="endTurn()">⏭️ Fin du tour</button>
+<footer>Vince Prod 73 · Version améliorée (IA, Ombres, Corruption, Anti-snowball)</footer>
+<div id="m"></div><div id="ts"></div><div id="fx"></div>
+<script>
+const $=i=>document.getElementById(i),R=Math.random;
+const F=[{n:"Aldoria",c:"#315c9e"},{n:"La Horde",c:"#a6423d"},{n:"L’Empire",c:"#71488f"},{n:"Terres libres",c:"#596a7f"},{n:"Les Ombres",c:"#16785f"}];
+const TAC={plaine:"charge",désert:"charge",forêt:"tir",marais:"tir",mont:"phalange",cité:"phalange"};
+const beats={charge:"tir",tir:"phalange",phalange:"charge"};
+const TN={charge:"🐎 Charge",tir:"🏹 Tir",phalange:"🛡️ Phalange"};
+const OLD_D=[["Aldoria","plaine",1],["Val-Clair","plaine"],["Forêt Grise","forêt"],["Port-Écume","marais"],["Monts du Nord","mont"],["Plaine d’Or","plaine"],["Fort-Corbeau","cité"],["Marais Noirs","marais"],["Cité de Brume","cité"],["Gorge Rouge","mont"],["Khar-Dûm","désert",1],["Steppes Ardentes","plaine"],["Désert d’Ambre","désert"],["Citadelle Impériale","cité",1],["Col des Aigles","mont"],["Rives d’Argent","forêt"]];
+const HEX_ROWS=[];for(let row=-8;row<=8;row++){const lat=row*10.4,n=Math.max(4,Math.round(30*Math.cos(lat*Math.PI/180)));HEX_ROWS.push([lat,n])}
+const HEX_RAW=[];let HEX_PHASE=0;HEX_ROWS.forEach(([lat,n],row)=>{if(row)HEX_PHASE=(HEX_PHASE+180/n)%360;for(let c=0;c<n;c++){let lon=-180+c*360/n+HEX_PHASE;lon=((lon+180)%360+360)%360-180;HEX_RAW.push({lat,lon,cols:n,row,col:c,x:(lon+180)/360*600,y:(90-lat)/180*400})}});
+const HEX_ANCHORS=[[48,0],[48,30],[48,-30],[32,0],[64,0],[16,-22.5],[16,22.5],[32,-25.714],[64,45],[32,25.714],[32,102.857],[32,77.143],[16,45],[64,90],[48,60],[16,-45]],HEX_USED=new Set(),HEX_CELLS=[];
+HEX_ANCHORS.forEach(([lat,lon])=>{let best=-1,score=Infinity;HEX_RAW.forEach((p,i)=>{if(HEX_USED.has(i))return;const la=p.lat*Math.PI/180,lb=lat*Math.PI/180,dl=(p.lon-lon)*Math.PI/180,d=Math.acos(Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos(dl))));if(d<score){score=d;best=i}});if(best>=0){HEX_USED.add(best);HEX_CELLS.push(HEX_RAW[best])}});
+HEX_RAW.forEach((p,i)=>{if(!HEX_USED.has(i))HEX_CELLS.push(p)});
+const LEGACY_HEX_CELLS=(()=>{const rows=[[80,4],[64,8],[48,12],[32,14],[16,16],[0,18],[-16,16],[-32,14],[-48,12],[-64,8],[-80,4]],raw=[],cells=[],used=new Set();
+ rows.forEach(([lat,n],row)=>{for(let c=0;c<n;c++){let lon=-180+c*360/n+(row%2)*180/n;lon=((lon+180)%360+360)%360-180;raw.push({lat,lon})}});
+ const dist=(a,b)=>{const la=a.lat*Math.PI/180,lb=b.lat*Math.PI/180,dl=(a.lon-b.lon)*Math.PI/180;return Math.acos(Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos(dl))))};
+ HEX_ANCHORS.forEach(([lat,lon])=>{let best=-1,score=Infinity;raw.forEach((p,i)=>{if(used.has(i))return;const d=dist(p,{lat,lon});if(d<score){score=d;best=i}});if(best>=0){used.add(best);cells.push(raw[best])}});
+ raw.forEach((p,i)=>{if(!used.has(i))cells.push(p)});return cells})();
+const LEGACY_TO_NEW=(()=>{const map=Array(LEGACY_HEX_CELLS.length),used=new Set();for(let i=0;i<OLD_D.length;i++){map[i]=i;used.add(i)}
+ const dist=(a,b)=>{const la=a.lat*Math.PI/180,lb=b.lat*Math.PI/180,dl=(a.lon-b.lon)*Math.PI/180;return Math.acos(Math.max(-1,Math.min(1,Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos(dl))))};
+ for(let i=OLD_D.length;i<LEGACY_HEX_CELLS.length;i++){let best=-1,score=Infinity;HEX_CELLS.forEach((p,j)=>{if(used.has(j))return;const d=dist(LEGACY_HEX_CELLS[i],p);if(d<score){score=d;best=j}});map[i]=best;used.add(best)}return map})();
+const EXTRA_A=["Marches","Vallée","Côte","Forêt","Plaine","Col","Bassin","Île","Delta","Frontière"],EXTRA_B=["du Nord","du Sud","de l’Aurore","des Brumes","d’Argent","de Cendre","des Faucons","de Jade","du Levant","du Ponant","d’Azur","de l’Ouest","de l’Est","des Neiges","des Pins","de l’Aube","du Couchant","des Sables","de Givre","des Cimes","des Lacs","des Vents","des Roches","des Fleurs","des Îles","des Falaises","des Collines","des Marées","du Corbeau","du Lion","des Étoiles","des Deux-Couronnes"];
+function hexOwner(p){if(p.lat>=0&&p.lat<42&&p.lon>=70&&p.lon<160)return 1;if(p.lat>=30&&p.lat<=80&&p.lon>=35&&p.lon<120)return 2;if(p.lat>=40&&p.lat<=55&&p.lon>=-35&&p.lon<=35)return 0;return 3}
+function hexTerrain(p,i){if(Math.abs(p.lat)>64)return"mont";if(p.lat<28&&p.lat>-20&&(p.lon< -25||p.lon>45))return i%3?"désert":"plaine";if(p.lat>25&&p.lat<58&&p.lon>15&&p.lon<85)return i%4?"plaine":"mont";return["plaine","forêt","marais","cité","mont"][i%5]}
+const D=HEX_CELLS.map((p,i)=>[i<OLD_D.length?OLD_D[i][0]:`${EXTRA_A[(i-OLD_D.length)%EXTRA_A.length]} ${EXTRA_B[Math.floor((i-OLD_D.length)/EXTRA_A.length)%EXTRA_B.length]}`,p.x,p.y,i<OLD_D.length?OLD_D[i][1]:hexTerrain(p,i),i<OLD_D.length?!!OLD_D[i][2]:false,p.cols]);
+const E=[];for(let i=0;i<HEX_CELLS.length;i++)for(let j=i+1;j<HEX_CELLS.length;j++){const a=HEX_CELLS[i],b=HEX_CELLS[j],la=a.lat*Math.PI/180,lb=b.lat*Math.PI/180,dl=(a.lon-b.lon)*Math.PI/180,dot=Math.sin(la)*Math.sin(lb)+Math.cos(la)*Math.cos(lb)*Math.cos(dl);if(dot>=Math.cos(.24))E.push([i,j])}
+const O=HEX_CELLS.map(hexOwner);O[0]=0;O[10]=1;O[13]=2;
+const T=D.map((d,i)=>({n:d[0],x:d[1],y:d[2],ter:d[3],cap:!!d[4],cols:d[5],o:O[i],t:d[4]?(O[i]==0?8:10):(O[i]==0?5:O[i]==3?4:6)}));
+const A=T.map(()=>[]);E.forEach(([a,b])=>{A[a].push(b);A[b].push(a)});
+let S={mix:{charge:3,tir:3,phalange:3},ag:0,gx:[0,0,0,0],go:[1,0,0,0],df:1,deck:[0,1,2,3,4,12,13,18],pile:[],hand:[],b:{atk:1,cnt:0,fire:0,wall:0},cp:0,used:{},turn:1,gold:60,tech:{forge:0,wall:0,trade:0,scout:0},ren:0,peace:[0,0,0,0],sel:null,tg:null,mv:0,ch:0,tc:0,rep:0,ctr:0,over:0,log:[]};
+let AC={};try{AC=JSON.parse(localStorage.getItem("aldoria")||"{}")}catch(e){}
+const AL=[["first","Premier sang","Remporter une bataille"],["tact","Stratège","3 victoires par contre-tactique"],["dipl","Colombe de guerre","Signer une paix"],["spy","Main dans l’ombre","Saboter une province"],["rich","Coffres pleins","Posséder 200 or"],["army","Armée de fer","50 troupes en tout"],["tech","Maître forgeron","Améliorer forge, remparts et commerce"],["blitz","Blitzkrieg","3 conquêtes en un seul tour"],["hold","Rempart indomptable","Repousser 5 assauts"],["lvl","Général légendaire","Atteindre le niveau 5"],["c1","Chapitre I","Rassembler 6 provinces"],["c2","Chapitre II","Prendre Khar-Dûm"],["c3","Chapitre III","Prendre la Citadelle"],["fast","Éclair","Vaincre en 40 tours ou moins"],["c4","Chapitre IV","Vaincre les Ombres"],["c5","Chapitre V","Dominer 12 provinces"],["deck","Archiviste","Jouer 12 cartes différentes"],["ombre","Chasseur d’ombres","Prendre une province aux Ombres"],["saison","Cycle complet","Survivre à une année entière (12 tours)"],["pacte","Marché de dupes","Jouer 3 cartes à pacte"],["card","Joueur de cartes","Jouer 6 cartes différentes"]];
+const ST=["Aldoria est tombée. Le roi est mort, la couronne brisée, et la Horde de Khar-Dûm comme l’Empire de la Citadelle se disputent ses cendres. Vous, dernier général du royaume, tenez la capitale. Objectif : rassembler 6 provinces.","Chapitre II — Le Sang de la Horde. Six provinces ralliées : le peuple croit de nouveau en Aldoria. Mais la Horde presse nos frontières. Objectif : prendre Khar-Dûm.","Chapitre III — L’Aigle impérial. Khar-Dûm n’est plus qu’une ruine fumante. Il reste l’Empire, derrière les murs de sa Citadelle. Objectif : la prendre.","🏆 Victoire ! La Citadelle tombe et la couronne d’Aldoria est reforgée. Votre légende sera chantée pendant mille ans."];
+const TD={forge:["⚒️ Forge","+10 % attaque",60],wall:["🧱 Remparts","+15 % défense",60],trade:["💱 Commerce","+4 or par tour",50],scout:["🕵️ Espions","Sabotage +10 % par niveau",50]};
+const mine=()=>T.map((t,i)=>i).filter(i=>T[i].o==0);
+const lvl=()=>1+Math.floor(S.ren/3);
+const income=()=>mine().length*3+S.tech.trade*4+(T[0].o==0?5:0)+mine().filter(i=>T[i].b=="market").length*3+[0,2,0,-3][si()];
+const rk=()=>Object.keys(beats)[Math.floor(R()*3)];
+function toast(m){const e=$("ts");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",2200)}
+function unlock(id){if(AC[id])return;AC[id]=1;try{localStorage.setItem("aldoria",JSON.stringify(AC))}catch(e){}toast("🏆 "+AL.find(a=>a[0]==id)[1])}
+function M(h){$("m").innerHTML='<div class="card">'+h+'</div>';$("m").style.display="flex"}
+function closeM(){$("m").style.display="none"}
+function log(m){S.log.push(m)}
+function chk(){const n=mine().reduce((a,i)=>a+T[i].t,0);if(S.gold>=200)unlock("rich");if(n>=50)unlock("army");if(lvl()>=5)unlock("lvl");if(S.tech.forge&&S.tech.wall&&S.tech.trade)unlock("tech");return n}
+function render(){
+ const n=chk();TAC.marais=si()==3?"charge":"tir";let s=DEFS+DK;
+ E.forEach(([a,b])=>s+=`<line x1="${T[a].x}" y1="${T[a].y}" x2="${T[b].x}" y2="${T[b].y}" stroke="#c9b27a" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 5"/>`);
+ T.forEach((t,i)=>{const many=T.length>16,r=many?(t.cap?7:6.5):(t.cap?26:21),sl=S.sel===i,tg=S.sel!=null&&T[S.sel].o==0&&A[S.sel].includes(i)&&t.o!=0;
+  s+=`<g onclick="pick(${i})" style="cursor:pointer"><polygon class="${sl?"sel":tg?"tg":t.o==4?"om":t.cap?"cp":""}" points="${hx(t.x,t.y,r+5)}" fill="url(#g${t.o})" stroke="${sl||tg?"#ffd76a":(t.k||0)>=2?"#ff5a4a":t.k?"#3be8b5":"#0b1220"}" stroke-width="${sl||tg||(t.k||0)>=2?3:1.6}"/><text x="${t.x}" y="${t.y-4}" text-anchor="middle" font-size="${many?9:12}">${t.cap?"👑":TI[t.ter]}${t.b?BI[t.b]:""}</text><text x="${t.x}" y="${t.y+10}" text-anchor="middle" font-weight="800" fill="#fff" font-size="${many?12:16}" stroke="#000" stroke-width="3" paint-order="stroke">${t.t}</text><text x="${t.x}" y="${t.y+r+13}" text-anchor="middle" fill="#fff3cf" font-size="${many?8:10}" stroke="#000" stroke-width="3" paint-order="stroke">${many&&!sl?"":(t.cap?"★ ":"")+t.n}</text><text x="${t.x+r*.55}" y="${t.y-r*.45}" font-size="${(t.k||0)>=2?14:11}" fill="${(t.k||0)>=2?"#ff5a4a":"#3be8b5"}" font-weight="${(t.k||0)>=2?"bold":"normal"}">${"☠".repeat(t.k||0)}</text></g>`});
+ $("map").innerHTML=s;hand();seasonFx();sv();
+ $("hud").innerHTML=`Tour ${S.turn} · ${SE[si()][0].split(" ")[0]} · ☠${T.reduce((a,t)=>a+(t.k||0),0)} · 💰 ${S.gold} (+${income()}) · ⚔️ ${n} · 🎖️ ${GN[S.ag].n} · ${RK[Math.min(lvl()-1,5)]} · Chapitre ${Math.min(S.ch+1,5)}/5`+(S.peace.some(p=>p>0)?" · 🕊️":"");
+ let p="Touchez une province bleue pour la commander, puis une province ennemie voisine pour l’attaquer.<br><small>"+SE[si()][0]+" : "+SE[si()][1]+"</small><div class=\"legend\">"+F.map(f=>`<span><i style=\"background:${f.c};color:${f.c}\"></i>${f.n}</span>`).join("")+"</div>";
+ if(S.sel!=null){const t=T[S.sel];p=`<b>${t.n}</b> (${t.ter}) — ${F[t.o].n} · ${t.t} troupes`;
+  if(t.o==0)p+=`<br>Recruter 15💰 : <button onclick="recruit('charge')">🐎+3</button><button onclick="recruit('tir')">🏹+3</button><button onclick="recruit('phalange')">🛡️+3</button><button onclick="build()">🏗️</button><button onclick="pur()">✨ 15💰</button><button onclick="mv()">➡️ Renforcer un voisin</button>`;
+  else p+=`<br><small>Défense : ${TN[TAC[t.ter]]}</small>`}
+ $("pn").innerHTML=p;
+ $("lg").innerHTML=S.log.slice(-5).map(x=>`<div>${x}</div>`).join("")}
+function pick(i){
+ if(S.over)return;const s=S.sel,t=T[i];
+ if(s!=null&&T[s].o==0&&A[s].includes(i)){
+  if(t.o!=0){S.tg=i;return target()}
+  if(S.mv){const n=Math.floor((T[s].t-1)/2);if(n>0){T[s].t-=n;t.t+=n;log(`➡️ ${n} troupes envoyées à ${t.n}.`)}S.mv=0}}
+ S.sel=i;render()}
+function mv(){S.mv=1;toast("Touchez une province amie voisine")}
+function recruit(k){if(S.gold<15)return toast("Pas assez d’or");S.gold-=15;T[S.sel].t+=3;S.mix[k]+=3;render()}
+function target(){
+ const t=T[S.tg],f=t.o,dt=TAC[t.ter];
+ M(`<h3>${t.n}</h3><p>${F[f].n} · ${t.ter} · ${t.t} troupes${t.cap?" · ★ capitale":""}<br>Défense probable : ${TN[dt]}<br><small>🐎 bat 🏹 · 🏹 bat 🛡️ · 🛡️ bat 🐎</small></p>`+
+ Object.keys(TN).map(k=>`<button onclick="atk('${k}')">${TN[k]}</button>`).join("")+
+ `<button onclick="sab()">🗡️ Sabotage (25💰)</button>`+(f<3?`<button onclick="paix(${f})">🕊️ Paix 3 tours (40💰)</button>`:"")+`<button onclick="guide(2)">❓ Aide</button><button onclick="closeM()">Annuler</button>`)}
+function fight(a,d,ta,td,ab,db){
+ let ma=1,md=1;if(beats[ta]==td){ma=1.35;md=.8}else if(beats[td]==ta){md=1.35;ma=.8}
+ let g=0;while(a>0&&d>0&&g++<60){const x=Math.ceil(a*.25*ma*ab*(.6+R()*.8)),y=Math.ceil(d*.25*md*db*(.6+R()*.8));d-=x;a-=y}
+ return{a:Math.max(a,0),d:Math.max(d,0),c:beats[ta]==td}}
+function atk(k){
+ closeM();const s=T[S.sel],t=T[S.tg];
+ if(s.t<2)return toast("Il faut au moins 2 troupes.");
+ if(S.peace[t.o]>0){S.peace[t.o]=0;log("🕊️ Vous rompez la paix !")}
+ B=newB(s,t);sfx("drum");sfx("horn");return round(k)}
+function fin(r){const s=T[S.sel],t=T[S.tg];
+ if(r.d<=0&&r.a>0){
+  if(t.o==4)unlock("ombre");t.o=0;t.t=r.a;s.t=1;S.ren++;S.tc++;
+  unlock("first");if(r.c&&++S.ctr>=3)unlock("tact");if(S.tc>=3)unlock("blitz");
+  log(`⚔️ ${t.n} conquise ! (${r.a} survivants)${r.c?" Contre-tactique !":""}`);fx("VICTOIRE","#ffd76a");S.gx[S.ag]++;chap();setTimeout(reward,1100)
+ }else{s.t=1;t.t=Math.max(r.d,1);log(`💀 Assaut repoussé à ${t.n}.`);fx("REPOUSSÉ","#ff5a4a")}
+ S.sel=null;render()}
+function sab(){
+ if(S.gold<25)return toast("Pas assez d’or");S.gold-=25;
+ const t=T[S.tg];t.t=Math.max(1,t.t-Math.ceil(t.t*(.3+.1*S.tech.scout)));unlock("spy");log(`🗡️ Sabotage à ${t.n} : ${t.t} troupes restantes.`);closeM();render()}
+function paix(f){
+ if(S.gold<40)return toast("Pas assez d’or");S.gold-=40;S.peace[f]=3;unlock("dipl");log(`🕊️ Paix signée avec ${F[f].n}.`);closeM();render()}
+function chap(){
+ if(S.ch==0&&mine().length>=6){S.ch=1;unlock("c1");story(1)}
+ if(S.ch==1&&T[10].o==0){S.ch=2;unlock("c2");story(2)}
+ if(S.ch==2&&T[13].o==0){S.ch=3;unlock("c3");shadows();story(3)}
+ if(S.ch==3&&!T.some(t=>t.o==4)){S.ch=4;unlock("c4");story(4)}
+ if(S.ch==4&&mine().length>=12){S.ch=5;unlock("c5");S.over=1;if(S.turn<=40)unlock("fast");story(5)}}
+function story(i){M(`<h3>📜 Histoire</h3><p>${ST[Math.min(i,5)]}</p>`+(S.over?'<button onclick="location.reload()">🔁 Rejouer</button>':'<button onclick="closeM()">Continuer</button>'))}
+function shop(){M("<h3>🏛️ Cour d’Aldoria</h3>"+gens()+Object.keys(TD).map(k=>{const l=S.tech[k],c=TD[k][2]+30*l;return `<button ${l>=3?"disabled":""} onclick="buy('${k}')">${TD[k][0]} niv. ${l}/3 — ${TD[k][1]} · ${l>=3?"max":c+"💰"}</button>`}).join("")+'<button onclick="closeM()">Fermer</button>')}
+function buy(k){const l=S.tech[k],c=TD[k][2]+30*l;if(S.gold<c)return toast("Pas assez d’or");S.gold-=c;S.tech[k]++;shop();render()}
+function ach(){M(`<h3>🏆 Succès ${AL.filter(a=>AC[a[0]]).length}/${AL.length}</h3>`+AL.map(a=>`<p>${AC[a[0]]?"✅":"🔒"} <b>${a[1]}</b><br><small>${a[2]}</small></p>`).join("")+'<button onclick="closeM()">Fermer</button>')}
+function help(){M("<h3>Comment jouer</h3><p>🗺️ <b>Risk</b> : conquérez des provinces voisines, recrutez, renforcez.<br>⚔️ <b>Total War</b> : chaque terrain impose une tactique à la défense. Choisissez la contre-tactique : 🐎 bat 🏹, 🏹 bat 🛡️, 🛡️ bat 🐎.<br>🗡️ Sabotez pour affaiblir sans combattre, 🕊️ achetez la paix, 🏛️ améliorez votre royaume.<br>⚔️ Bataille en 3 manches : une tactique par manche, l’ennemi s’adapte. Recrutez 🐎/🏹/🛡️ pour spécialiser votre armée.<br>🏗️ Bâtiments, 🎖️ généraux (Cour) et 🃏 deck : chaque victoire offre une carte à ajouter. Une carte tirée par tour, 2 jouées max.<br>📜 Suivez les 5 chapitres de la campagne : la Horde, l’Empire, puis les Ombres.</p><button onclick=\"closeM()\">OK</button>")}
+function ai(f){
+ const m=T.map((t,i)=>i).filter(i=>T[i].o==f);if(!m.length)return;
+ // Bonus capitale : Horde (10), Empire (13), Ombres (n'importe quelle cap), + bonus anti-snowball si joueur fort
+ const hasCap=m.some(i=>T[i].cap);
+ const playerStrong=mine().length>=9;
+ let g=(m.length*3+(hasCap||f==4?6:0)+(T[f==1?10:13].o==f?4:0))*[.75,1.35,1.85][S.df];
+ if(playerStrong)g*=1.15; // IA plus agressive quand le joueur domine
+ // Priorité : renforcer les capitales et provinces frontalières
+ const caps=m.filter(i=>T[i].cap);
+ const borders=m.filter(i=>A[i].some(j=>T[j].o!==f));
+ while(g>=5){
+  let target;
+  if(caps.length&&R()<.55)target=caps[Math.floor(R()*caps.length)];
+  else if(borders.length&&R()<.6)target=borders[Math.floor(R()*borders.length)];
+  else target=m[Math.floor(R()*m.length)];
+  T[target].t++;g-=5;
+ }
+ // Seuil d'attaque plus bas pour les Ombres (plus agressives)
+ const baseRatio=f==4?1.05:1.25;
+ const attacks=f==4?3:2;
+ for(let k=0;k<attacks;k++){
+  let b=null,br=baseRatio;
+  T.forEach((s,i)=>{if(s.o!=f||s.t<3)return;A[i].forEach(j=>{
+   const o=T[j].o;if(o==f||(o==0&&S.peace[f]>0))return;
+   let r=(s.t-1)/Math.max(1,T[j].t);
+   // Bonus de priorité : attaquer le joueur, les capitales, ou les provinces faibles
+   if(o==0)r*=1.25;
+   if(T[j].cap)r*=1.15;
+   if(T[j].t<=4)r*=1.1;
+   if(r>br){br=r;b=[i,j]};
+  })});
+  if(!b)break;
+  const s=T[b[0]],t=T[b[1]],dt=R()<.75?TAC[t.ter]:rk(),ct=Object.keys(beats).find(x=>beats[x]==dt),at=R()<.65?ct:rk(),pl=t.o==0;
+  const r=fight(s.t-1,t.t,at,dt,1,(pl?(1+.15*S.tech.wall)*(S.b.wall?1.5:1)*(t.b=="fort"?1.25:1):1)*(t.cap?1.2:1));
+  if(r.d<=0&&r.a>0){if(pl)log(`🚩 ${F[f].n} prend ${t.n} !`);t.o=f;t.t=r.a;s.t=1}
+  else{s.t=1;t.t=Math.max(r.d,1);if(pl){log(`🛡️ ${t.n} repousse ${F[f].n}.`);if(++S.rep>=5)unlock("hold")}}}}
+function endTurn(){
+ if(S.over)return;S.tc=0;S.mv=0;sfx("turn");
+ ai(1);ai(2);ai(4);spread();S.b.wall=0;S.cp=0;draw();if(S.b.dbl){draw();S.b.dbl=0}chap();
+ if(!mine().length){S.over=1;M("<h3>💀 Défaite</h3><p>Aldoria n’est plus qu’un souvenir…</p><button onclick=\"location.reload()\">🔁 Rejouer</button>");S.sel=null;return render()}
+ const r=R();
+ const strong=mine().length>=8; // anti-snowball
+ if(r<.18){S.gold+=15;log("💰 Des mercenaires offrent leurs services : +15 or.")}
+ else if(r<.32||(strong&&r<.42)){ // plus de révoltes si joueur fort
+  const m=mine(),i=m[Math.floor(R()*m.length)];
+  const loss=strong?3:2;
+  T[i].t=Math.max(1,T[i].t-loss);
+  log(`🔥 Révolte à ${T[i].n} : −${loss} troupes.`);
+ }
+ else if(r<.48&&T[0].o==0){T[0].t+=3;log("🌾 Bonne récolte : +3 recrues en capitale.")}
+ else if(r>.82){draw();log("🎒 Un colporteur vous cède une carte.")}
+ else if(r>.68){const e=T.filter(t=>t.o&&t.t>2);if(e.length){const t=e[Math.floor(R()*e.length)];t.t-=2;log(`🏃 Des déserteurs quittent ${t.n} : −2 troupes.`)}}
+ else if(strong&&r>.55&&r<.65){ // événement anti-snowball supplémentaire
+  const m=mine().filter(i=>!T[i].cap);
+  if(m.length){const i=m[Math.floor(R()*m.length)];T[i].k=(T[i].k||0)+1;log(`☠️ Une ombre s'infiltre à ${T[i].n}...`);}
+ }
+ S.gold+=income()*(S.b.inc?2:1);S.b.inc=0;S.turn++;mine().forEach(i=>{if(T[i].b=="caserne")T[i].t+=2});if(S.turn%3==1)log(`${SE[si()][0]} : ${SE[si()][1]}`);S.peace=S.peace.map(p=>Math.max(0,p-1));
+ if(S.sel!=null&&T[S.sel].o!=0)S.sel=null;
+ render()}
+const TI={plaine:"🌾",forêt:"🌲",mont:"⛰️",marais:"🌿",désert:"🏜️",cité:"🏰"};
+const hx=(x,y,r)=>[0,1,2,3,4,5].map(k=>(x+r*Math.cos(k*Math.PI/3+Math.PI/6)).toFixed(0)+","+(y+r*Math.sin(k*Math.PI/3+Math.PI/6)).toFixed(0)).join(" ");
+const GR=[["#5886c6","#16396c"],["#c15d57","#6e2225"],["#9b77bb","#4c2b6f"],["#8b9cb4","#3d4a60"],["#4aa78a","#0c4e3e"]];
+const DEFS='<defs><radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#2b4668"/><stop offset="1" stop-color="#080d18"/></radialGradient>'+GR.map((g,i)=>`<linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient>`).join("")+'</defs><rect width="600" height="400" fill="url(#bg)"/>';
+const CARDS=[["ch","⚡","Fureur","Prochaine attaque +50 %",0],["sh","🛡️","Mur d’acier","Défense +50 % jusqu’au prochain tour",0],["or","💰","Pillage","+40 or",0],["re","🪖","Levée","+4 troupes sur la province choisie",0],["ec","🔭","Éclaireurs","Prochaine attaque : contre-tactique garantie",1],["fe","🔥","Feu grégeois","Prochaine attaque : défenseurs −40 %",1],["tr","🕊️","Trêve","Paix de 2 tours avec tous",1],["ge","👑","Inspiration","+3 renommée du général",1],["te","🌩️","Tempête","Toutes les troupes ennemies −1",2],["mu","🗡️","Mutins","Une province libre voisine vous rejoint",2],["dr","🐉","Dragon","Divise par deux la plus grosse armée ennemie voisine",2]];
+function draw(){if(S.hand.length>=5)return;if(!S.pile.length)S.pile=[...S.deck].sort(()=>R()-.5);S.hand.push(S.pile.pop())}
+function hand(){$("hand").innerHTML=S.hand.map((i,h)=>{const c=CARDS[i];return `<div class="cd c${c[4]}${c[0].slice(0,2)=="pa"?" pact":""}" onclick="play(${h})"><b>${c[2]}</b><i>${c[1]}</i><small>${c[3]}</small></div>`}).join("")||"<small>Aucune carte : une nouvelle est tirée à chaque tour.</small>"}
+function fx(x,c){sfx(x=="VICTOIRE"?"vic":x=="REPOUSSÉ"?"def":"hit");const e=$("fx");e.textContent=x;e.style.color=c;e.className="";void e.offsetWidth;e.className="on"}
+function play(h){
+ if(S.over)return;if(S.cp>=2)return toast("2 cartes par tour maximum");
+ const i=S.hand[h],id=CARDS[i][0],b=S.b,m=mine();let ok=1;
+ if(id=="ch")b.atk=1.5;
+ else if(id=="sh")b.wall=1;
+ else if(id=="or")S.gold+=40;
+ else if(id=="re"){const t=S.sel!=null&&T[S.sel].o==0?T[S.sel]:T[m[0]];t.t+=4}
+ else if(id=="ec")b.cnt=1;
+ else if(id=="fe")b.fire=1;
+ else if(id=="tr")[1,2,4].forEach(f=>S.peace[f]=2);
+ else if(id=="ge")S.ren+=3;
+ else if(id=="te")T.forEach(t=>{if(t.o&&t.t>1)t.t--});
+ else if(id=="mu"){const c=[];m.forEach(x=>A[x].forEach(j=>{if(T[j].o==3&&T[j].t<=5&&!c.includes(j))c.push(j)}));if(!c.length)ok=0;else{const t=T[c[0]];t.o=0;t.t=Math.max(2,t.t);log(`🗡️ Des mutins livrent ${t.n} !`);chap()}}
+ else if(id=="dr"){let g=null;m.forEach(x=>A[x].forEach(j=>{if(T[j].o!=0&&(g==null||T[j].t>T[g].t))g=j}));if(g==null)ok=0;else{const t=T[g];t.t=Math.max(1,Math.ceil(t.t/2));log(`🐉 Le dragon ravage ${t.n} !`);fx("🐉","#ff7b3a")}}
+ else if(id=="mi")b.ign=1;
+ else if(id=="so")m.forEach(x=>T[x].t++);
+ else if(id=="ta")b.inc=1;
+ else if(id=="he")S.ren+=6;
+ else if(id=="ve"){const t=S.sel!=null&&T[S.sel].o==0?T[S.sel]:T[m[0]];t.t+=6}
+ else if(id=="fa")b.dbl=1;
+ else if(id=="ar"){S.gold+=60;S.ren+=3}
+ else if(id=="pi"){const c=[];m.forEach(x=>A[x].forEach(j=>{if(T[j].o!=0&&!c.includes(j))c.push(j)}));if(!c.length)ok=0;else c.forEach(j=>T[j].t=Math.max(1,T[j].t-2))}
+ else if(id=="es"){let g=null;m.forEach(x=>A[x].forEach(j=>{if(T[j].o!=0&&(g==null||T[j].t>T[g].t))g=j}));if(g==null)ok=0;else{T[g].t=Math.max(1,T[g].t-Math.ceil(T[g].t*(.3+.1*S.tech.scout)));unlock("spy");log(`🕵️ Vos espions sabotent ${T[g].n}.`)}}
+ else if(id=="pa1"){b.atk=2;S.gx[S.ag]=Math.max(0,S.gx[S.ag]-2)}
+ else if(id=="pa2"){m.forEach(x=>T[x].t+=4);const c=m.filter(x=>!T[x].cap);for(let k=0;k<2&&c.length;k++){const t=T[c[Math.floor(R()*c.length)]];t.k=Math.min(2,(t.k||0)+1)}}
+ else if(id=="pa3"){S.gold+=100;m.forEach(x=>T[x].t=Math.max(1,T[x].t-2))}
+ else if(id=="pa4"){const big=m.reduce((a,x)=>T[x].t>T[a].t?x:a,m[0]);m.forEach(x=>{T[x].t=x==big?T[x].t*2:Math.max(1,Math.ceil(T[x].t/2))})}
+ else if(id=="pa5"){T.forEach(t=>{if(t.o!=0&&t.t>3)t.t-=3});S.gold=Math.max(0,S.gold-30)}
+ if(!ok)return toast("Aucune cible possible");
+ sfx("card");if(id.slice(0,2)=="pa"&&(S.pn=(S.pn||0)+1)>=3)unlock("pacte");S.hand.splice(h,1);S.cp++;S.used[id]=1;{const u=Object.keys(S.used).length;if(u>=6)unlock("card");if(u>=12)unlock("deck")}
+ log(`🃏 ${CARDS[i][2]} jouée.`);render()}
+const RK=["Capitaine","Commandant","Seigneur de guerre","Maréchal","Légende","Empereur"];
+ST[3]="Chapitre IV — L’Éveil des Ombres. La Citadelle est tombée, mais un froid surnaturel monte de la terre : des légions de morts-vivants surgissent et s’emparent de quatre provinces. Impossible de négocier avec eux. Objectif : anéantir les Ombres.";
+ST[4]="Chapitre V — La Couronne d’Aldoria. Les Ombres se dissipent. Le royaume est à genoux mais vivant ; il faut maintenant bâtir un empire qui durera. Objectif : tenir 12 provinces.";
+ST.push("🏆 Victoire totale ! Douze provinces obéissent à Aldoria, les Ombres sont vaincues et la couronne est reforgée. Votre légende sera chantée pendant mille ans.");
+CARDS.push(["mi","⛏️","Mineurs","Prochaine attaque : ignore le bonus de capitale",1],["so","💊","Médecins","+1 troupe dans chacune de vos provinces",0],["ta","🏦","Impôts","Revenu ×2 à la fin du tour",0],["he","🦸","Héros","+6 renommée : le général monte vite",2],["ve","🎖️","Vétérans","+6 troupes sur la province choisie",1],["fa","🔮","Prophétie","Pioche 2 cartes au prochain tour",1],["pi","☠️","Peste","Provinces ennemies voisines −2 troupes",1],["es","🕵️","Espions","Sabotage gratuit sur la plus grosse armée voisine",0],["ar","🏺","Relique","+60 or et +3 renommée",2]);
+function shadows(){
+ // Apparition plus groupée : partir d'une province et s'étendre aux voisines
+ const candidates=T.map((t,i)=>i).filter(i=>T[i].o!=0&&!T[i].cap);
+ if(!candidates.length)return;
+ let start=candidates[Math.floor(R()*candidates.length)];
+ const chosen=[start];
+ // Étendre aux voisines prioritaires
+ while(chosen.length<4){
+  let found=null,best=-1;
+  chosen.forEach(i=>A[i].forEach(j=>{
+   if(T[j].o==0||T[j].o==4||T[j].cap||chosen.includes(j))return;
+   const score=A[j].filter(k=>chosen.includes(k)).length+(T[j].t<6?1:0);
+   if(score>best){best=score;found=j}
+  }));
+  if(found==null){
+   // Fallback : prendre n'importe quelle province non alliée
+   const left=candidates.filter(i=>!chosen.includes(i));
+   if(!left.length)break;
+   found=left[Math.floor(R()*left.length)];
+  }
+  chosen.push(found);
+ }
+ chosen.forEach((i,idx)=>{T[i].o=4;T[i].t=idx==0?12:9});
+ if(chosen.length){T[chosen[0]].cap=true;T[chosen[0]].t=14}
+ log("💀 Les Ombres surgissent de la terre ! Un foyer de corruption s'est formé.");
+ fx("LES OMBRES","#25c9a0");
+}
+const BI={fort:"🏰",market:"🏪",caserne:"⚒️"};
+const BD={fort:["🏰 Fort","+25 % défense",40],market:["🏪 Marché","+3 or par tour",40],caserne:["⚒️ Caserne","+2 troupes par tour",50]};
+const GN=[{n:"Aldric",i:"🛡️",k:"phalange",c:0,d:"Maître des piquiers : Phalange +25 %"},{n:"Lyra",i:"🏹",k:"tir",c:60,d:"Archère royale : Tir +25 %"},{n:"Gorm",i:"🐎",k:"charge",c:60,d:"Fendeur de lignes : Charge +25 %"},{n:"Maëlys",i:"🧠",k:"*",c:90,d:"Stratège : toutes tactiques +12 %"}];
+let B=null,AX=null,SO=1,MU=null;
+function build(){const t=T[S.sel];if(t.b)return toast("Déjà un bâtiment ici");M(`<h3>Construire à ${t.n}</h3>`+Object.keys(BD).map(k=>`<button onclick="bld('${k}')">${BD[k][0]} : ${BD[k][1]} · ${BD[k][2]}💰</button>`).join("")+'<button onclick="closeM()">Annuler</button>')}
+function bld(k){if(S.gold<BD[k][2])return toast("Pas assez d’or");S.gold-=BD[k][2];T[S.sel].b=k;closeM();render()}
+function gens(){return"<h4>🎖️ Généraux</h4>"+GN.map((g,i)=>`<button onclick="gsel(${i})">${g.i} ${g.n} niv. ${1+Math.floor(S.gx[i]/2)}${S.ag==i?" ✅":""}<br><small>${g.d}${S.go[i]?"":" · recruter "+g.c+"💰"}</small></button>`).join("")+"<h4>🏛️ Royaume</h4>"}
+function gsel(i){if(!S.go[i]){if(S.gold<GN[i].c)return toast("Pas assez d’or");S.gold-=GN[i].c;S.go[i]=1}S.ag=i;shop();render()}
+function newB(s,t){const b=S.b,d=b.fire?Math.max(1,Math.ceil(t.t*.6)):t.t,o={a:s.t-1,d,a0:s.t-1,d0:d,rd:0,pt:null,pk:null,c:0,cap:t.cap&&!b.ign?1.2:1,ab:(1+.1*S.tech.forge+.06*(lvl()-1))*b.atk,cnt:b.cnt,lg:[]};S.b={...b,atk:1,cnt:0,fire:0,ign:0};return o}
+function round(k){
+ closeM();const t=T[S.tg],b=B,tot=S.mix.charge+S.mix.tir+S.mix.phalange,g=GN[S.ag],gl=1+Math.floor(S.gx[S.ag]/2);b.rd++;
+ const ct=x=>Object.keys(beats).find(y=>beats[y]==x);
+ const dk=R()<.5?TAC[t.ter]:(R()<.6&&b.pt?ct(b.pt):rk());
+ if(b.cnt)k=ct(dk);
+ let ma=1,md=1;if(beats[k]==dk){ma=1.35;md=.8;b.c=1}else if(beats[dk]==k){ma=.8;md=1.35}
+ const pm=(.75+.75*S.mix[k]/tot)*(g.k==k?1.25+.05*gl:g.k=="*"?1.12+.03*gl:1)*(b.pk==k?.85:1)*(SE[si()][2]==k?SE[si()][3]:1);
+ const x=Math.ceil(b.a*.3*ma*pm*b.ab*(.6+R()*.8)),y=Math.ceil(b.d*.3*md*b.cap*(SE[si()][2]==dk?SE[si()][3]:1)*(.6+R()*.8));
+ b.d-=x;b.a-=y;b.pt=k;b.pk=k;
+ b.lg.push(`Manche ${b.rd} : ${TN[k]} contre ${TN[dk]} — ennemis −${x}, vos pertes −${y}`);
+ sfx(k);if(beats[k]==dk||beats[dk]==k)sfx("hit");const mp=$("globe3d").style.display!=="none"?$("globe3d"):$("map");mp.classList.remove("shk");void mp.offsetWidth;mp.classList.add("shk");
+ if(b.a<=0||b.d<=0||b.rd>=3){const w=b.a>0&&(b.d<=0||b.a>b.d);B=null;return fin(w?{a:b.a,d:0,c:b.c}:{a:0,d:Math.max(b.d,1),c:b.c})}
+ M(`<h3>⚔️ Manche ${b.rd+1}/3</h3><div class="bs" style="background:linear-gradient(#26324a,${LC[t.ter]})"><div class="ar l">${arm(b.a,b.a0,em(k))}</div><div class="vs">⚔️</div><div class="ar r">${arm(b.d,b.d0,em(dk))}</div></div><p>${b.lg.join("<br>")}</p>⚔️ Vous : ${b.a}<div class="bar"><i style="width:${100*b.a/b.a0}%"></i></div>🛡️ Ennemi : ${b.d}<div class="bar e"><i style="width:${100*b.d/b.d0}%"></i></div><small>L’ennemi s’adapte à votre dernière tactique. ${SE[si()][0]} : ${SE[si()][1]}</small>`+Object.keys(TN).map(x=>`<button onclick="round('${x}')">${TN[x]}</button>`).join("")+'<button onclick="retreat()">🏳️ Retraite</button><button onclick="guide(2)">❓ Comment ça marche ?</button>')}
+function retreat(){const s=T[S.sel],t=T[S.tg];s.t=B.a+1;t.t=Math.max(B.d,1);log("🏳️ Retraite en bon ordre.");closeM();B=null;S.sel=null;render()}
+function reward(){if($("m").style.display=="flex")return setTimeout(reward,800);if(S.over)return;
+ const bag=[];CARDS.forEach((c,i)=>{if(i<20)for(let k=0;k<3-c[4];k++)bag.push(i)});const o=[];while(o.length<2){const x=bag[Math.floor(R()*bag.length)];if(!o.includes(x))o.push(x)}
+ o.push(20+Math.floor(R()*5));M('<h3>🃏 Butin de guerre : ajoutez une carte à votre deck</h3>'+o.map(i=>`<button onclick="pc(${i})">${CARDS[i][1]} <b>${CARDS[i][2]}</b> : ${CARDS[i][3]}</button>`).join("")+'<button onclick="closeM()">Passer</button>')}
+function pc(i){S.deck.push(i);log(`🃏 ${CARDS[i][2]} rejoint votre deck (${S.deck.length} cartes).`);closeM();render()}
+function ctx(){if(!AX){try{AX=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AX&&AX.state=="suspended")AX.resume();return AX}
+function tn(f,d,ty,v,t0){const a=ctx();if(!a||!SO)return;t0=t0||0;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.08,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d)}
+function sfx(k){try{({drum:()=>[0,.2,.4].forEach(t=>{tn(75,.3,"sine",.25,t);nz(.12,.12,300,"lowpass",t)}),horn:()=>[196,247,294].forEach(f=>tn(f,.9,"sawtooth",.05,.5)),charge:()=>[0,.07,.14,.21,.28,.35].forEach((t,i)=>{tn(115-i*4,.12,"sine",.2,t);nz(.06,.1,400,"lowpass",t)}),tir:()=>{[0,.1,.2].forEach(t=>nz(.25,.12,3200-t*5000,"bandpass",t));tn(120,.12,"square",.1,.3)},phalange:()=>{tn(880,.5,"square",.06);tn(1320,.4,"square",.04);nz(.08,.15,5000,"highpass");tn(100,.2,"sine",.2)},vic:()=>{[392,392,392,523,659,784].forEach((f,i)=>{tn(f,.5,"sawtooth",.05,i*.16);tn(f/2,.5,"triangle",.07,i*.16)});nz(1.2,.05,1500,"bandpass",.5)},def:()=>{[220,196,165,131].forEach((f,i)=>tn(f,.7,"sawtooth",.05,i*.3));tn(55,1.5,"sine",.2,.3)},win:()=>[392,494,587,784].forEach((f,i)=>tn(f,.35,"triangle",.1,i*.12)),lose:()=>[300,220,160].forEach((f,i)=>tn(f,.4,"sawtooth",.07,i*.15)),hit:()=>tn(90,.18,"square",.12),card:()=>tn(660,.15,"sine",.08),turn:()=>tn(180,.3,"triangle",.1)})[k]()}catch(e){}}
+function music(){if(MU)return;const sc=[196,233,262,294,349,392],sq=[0,2,4,2,1,3,5,3];let i=0;MU=setInterval(()=>{if(SO)tn(sc[sq[i++%8]],1.4,"triangle",.03)},700)}
+function snd(){SO=!SO;$("sb").textContent=SO?"🔊":"🔇";if(SO){ctx();music()}}
+addEventListener("pointerdown",()=>{ctx();music()},{once:true});
+function sv(){try{if(S.over)return localStorage.removeItem("aldoria_sv");S.log=S.log.slice(-8);localStorage.setItem("aldoria_sv",JSON.stringify({v:2,S,T:T.map(t=>[t.o,t.t,t.cap?1:0,t.b||"",t.k||0])}))}catch(e){}}
+function ld(){try{const d=JSON.parse(localStorage.getItem("aldoria_sv"));if(!d)return 0;const legacy=d.v!==2&&d.T.length===LEGACY_HEX_CELLS.length&&T.length>LEGACY_HEX_CELLS.length,state={...d.S};
+ if(legacy){if(Number.isInteger(state.sel)&&state.sel>=0)state.sel=LEGACY_TO_NEW[state.sel];if(Number.isInteger(state.tg)&&state.tg>=0)state.tg=LEGACY_TO_NEW[state.tg]}
+ Object.assign(S,state);d.T.forEach((v,i)=>{const j=legacy?LEGACY_TO_NEW[i]:i;if(!T[j])return;T[j].o=v[0];T[j].t=v[1];T[j].cap=!!v[2];T[j].b=v[3];T[j].k=v[4]||0});return 1}catch(e){return 0}}
+function ng(d){S.df=d;S.gold=[90,60,40][d];draw();draw();closeM();render();story(0)}
+const NW='<div class="ttl">CONQUÊTE D’ALDORIA</div><p style="text-align:center">Choisissez votre difficulté</p><button onclick="ng(0)">🌱 Facile : 90💰, ennemis −30 %</button><button onclick="ng(1)">⚔️ Normal : 60💰, ennemis +30 %</button><button onclick="ng(2)">💀 Difficile : 40💰, ennemis +70 %</button><button onclick="guide(0)">❓ Comment jouer ?</button>';
+function start(){let h=null;try{h=localStorage.getItem("aldoria_sv")}catch(e){}
+ if(h)M('<div class="ttl">CONQUÊTE D’ALDORIA</div><button class="pr" onclick="if(ld()){closeM();render()}">▶️ Continuer la partie</button><button onclick="M(NW)">🆕 Nouvelle partie</button>');else M(NW)}
+function nz(d,v,f,ty,t0){const a=ctx();if(!a||!SO)return;t0=t0||0;const n=a.currentTime+t0,len=Math.max(1,a.sampleRate*d|0),bf=a.createBuffer(1,len,a.sampleRate),c=bf.getChannelData(0);for(let i=0;i<len;i++)c[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=bf;fl.type=ty||"bandpass";fl.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(n)}
+const GP=[["🎯 But du jeu","Conquérez des provinces pour franchir les 5 chapitres : rassembler 6 provinces, prendre Khar-Dûm, prendre la Citadelle, chasser les Ombres, puis tenir 12 provinces."],["🗺️ Votre tour","Touchez une province bleue pour la sélectionner, puis une province ennemie voisine (contour doré) pour l’attaquer. Vous pouvez recruter, construire 🏗️ ou renforcer un voisin ➡️. Terminez avec ⏭️ : vous touchez votre or, puis les ennemis jouent."],["⚔️ La bataille","3 manches. À chaque manche, choisissez 🐎 Charge, 🏹 Tir ou 🛡️ Phalange. 🐎 bat 🏹, 🏹 bat 🛡️, 🛡️ bat 🐎. Le terrain indique la tactique probable de la défense, mais l’ennemi s’adapte à votre dernier choix, et rejouer deux fois la même tactique vous affaiblit. Les pertes sont affichées à chaque manche, et vous pouvez battre en retraite."],["🎖️ Armée et généraux","Recruter des 🐎, 🏹 ou 🛡️ spécialise votre armée : plus vous en avez d’un type, plus sa tactique est forte. Votre général actif (🏛️ Cour) renforce sa tactique et gagne un niveau toutes les 2 victoires."],["🃏 Cartes","Une carte est piochée par tour et vous pouvez en jouer 2 au maximum. Après chaque victoire, ajoutez 1 carte parmi 3 à votre deck : c’est ainsi que vous le construisez."],["🗡️ Autres moyens","Le sabotage (25💰) affaiblit un ennemi sans combattre. La paix (40💰) bloque une faction pendant 3 tours, mais pas les Ombres. Bâtiments : 🏰 défense, 🏪 or, ⚒️ troupes. Vos succès 🏆 et votre partie sont sauvegardés automatiquement."]];
+const SE=[["🌧️ Printemps","boue : 🐎 −20 %","charge",.8],["☀️ Été","ciel clair : 🏹 +20 %, +2💰","tir",1.2],["🍂 Automne","brume : 🛡️ +20 %","phalange",1.2],["❄️ Hiver","marais gelés (terrain de charge), −3💰","",1]];
+const si=()=>Math.floor((S.turn-1)/3)%4;
+CARDS.push(["pa1","🩸","Pacte de sang","Attaque ×2, mais le général perd 1 niveau",2],["pa2","🌑","Pacte des Ombres","+4 troupes partout, mais 2 provinces se corrompent",1],["pa3","🪙","Pacte du marchand","+100 or, mais −2 troupes par province",1],["pa4","⚖️","Pacte du roi déchu","Plus grosse armée ×2, les autres ÷2",2],["pa5","☠️","Fléau","Ennemis −3 troupes, mais −30 or",1]);
+function spread(){
+ T.forEach(t=>{if(t.k&&t.o==0)t.t=Math.max(1,t.t-1)});
+ if(S.turn>=12)unlock("saison");
+ if(S.turn<4||S.turn%[3,2,2][S.df])return;
+ // Nombre de points de corruption : 1 en Facile/Normal, 1-2 en Difficile (moins brutal)
+ const num=S.df==2?(R()<.6?2:1):1;
+ for(let n=0;n<num;n++){
+  // Priorité intelligente : 1) provinces déjà corrompues (pour pousser vers 3), 2) adjacentes à corruption/Ombres, 3) frontière joueur, 4) reste
+  const scored=T.map((t,i)=>({i,t})).filter(({t})=>!t.cap&&t.o!=4).map(({i,t})=>{
+   let score=R()*3;
+   if(t.k)score+=12+t.k*8; // pousser les déjà corrompues
+   if(A[i].some(j=>T[j].k||T[j].o==4))score+=9; // adjacente à corruption/Ombres
+   if(t.o==0)score+=5; // provinces du joueur un peu plus ciblées
+   if(A[i].some(j=>T[j].o==0))score+=3; // frontière avec le joueur
+   if(t.o==3)score+=2; // terres libres plus vulnérables
+   return{i,score};
+  });
+  if(!scored.length)return;
+  scored.sort((a,b)=>b.score-a.score);
+  // Tirage pondéré parmi les 8 meilleures
+  const top=scored.slice(0,Math.min(8,scored.length));
+  const pick=top[Math.floor(R()*R()*top.length)]; // biais vers le haut
+  const t=T[pick.i];
+  t.k=(t.k||0)+1;
+  if(t.k>=3){
+   t.k=0;t.o=4;t.t=7;
+   log(`☠️ ${t.n} sombre dans les Ombres !`);
+   fx("LES OMBRES","#25c9a0");
+  }else if(t.o==0){
+   log(t.k==2?`☠️⚠️ Corruption critique à ${t.n} (2/3) !`:`☠️ La corruption gagne ${t.n}.`);
+  }
+ }
+}
+function pur(){
+ const t=T[S.sel];
+ if(!t.k)return toast("Aucune corruption ici");
+ if(t.k>=2&&S.gold>=35){
+  // Proposer de purifier 1 ou 2
+  M(`<h3>✨ Purification de ${t.n}</h3><p>Corruption actuelle : ${"☠".repeat(t.k)}</p>
+  <button onclick="doPur(1)">Purifier 1 ☠ (15💰)</button>
+  <button onclick="doPur(2)">Purifier 2 ☠ (35💰)</button>
+  <button onclick="closeM()">Annuler</button>`);
+ }else{
+  if(S.gold<15)return toast("Pas assez d’or (15💰)");
+  doPur(1);
+ }
+}
+function doPur(n){
+ const t=T[S.sel];
+ const cost=n==2?35:15;
+ if(S.gold<cost)return toast("Pas assez d’or");
+ S.gold-=cost;
+ t.k=Math.max(0,t.k-n);
+ log(`✨ ${n} corruption purifiée à ${t.n}.`);
+ closeM();render();
+}
+GP.splice(4,0,["🌦️ Saisons","Toutes les 3 tours, la saison change. Printemps : la boue pénalise la charge. Été : le tir est renforcé et vous gagnez 2 or de plus. Automne : la brume renforce la phalange. Hiver : les marais gelés deviennent terrain de charge, mais vous perdez 3 or par tour. La saison compte pour les deux camps."],["☠️ Corruption","Dès le tour 4, la corruption se propage de façon plus intelligente (elle préfère les provinces déjà touchées et les frontières). Chaque ☠ ronge 1 troupe/tour. À 3 ☠ la province bascule aux Ombres. Purifiez avec ✨ : 15💰 pour 1, ou 35💰 pour 2."],["🩸 Cartes à pacte","Les cartes à bordure rouge sont très puissantes mais ont un prix : un général affaibli, des provinces corrompues, des troupes perdues. Une carte à pacte est proposée après chaque victoire. À vous de savoir si le risque en vaut la peine."]);
+const LC={plaine:"#8a9a4a",forêt:"#3f6b3a",mont:"#8a8272",marais:"#4b6b5a",désert:"#c9a35a",cité:"#8a8f9b"};
+function DECO(){let s=1234,h="";const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<16;i++){const x=r()*560,y=r()*390;h+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}q8-6 16 0t16 0" stroke="#7fb0d8" stroke-opacity=".2" fill="none"/>`}
+ T.forEach((t,i)=>{if(T.length>16&&i%6)return;h+=`<ellipse cx="${t.x}" cy="${t.y}" rx="${T.length>16?30:64}" ry="${T.length>16?24:50}" fill="${LC[t.ter]}" fill-opacity=".3"/>`});
+ for(let i=0;i<50;i++){const x=r()*580+10,y=r()*380+10;if(T.some(t=>Math.hypot(t.x-x,t.y-y)<44))continue;h+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${10+r()*6|0}" opacity=".55">${r()<.6?"🌲":"⛰️"}</text>`}
+ return h}
+const DK=DECO();
+const em=x=>TN[x].split(" ")[0];
+function arm(n,n0,e){const c=n>0?Math.max(1,Math.ceil(10*n/n0)):0;return (e+" ").repeat(c)}
+let SLs=-1;
+function seasonFx(){if(SLs==si())return;SLs=si();const ch=["🌸","✦","🍂","❄"][si()];let h='<b style="top:12%">☁️</b><b style="top:48%;animation-delay:-25s;font-size:60px">☁️</b><b style="top:75%;animation-delay:-40s">☁️</b>';for(let i=0;i<26;i++)h+=`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*5)%9}s;font-size:${9+(i*3)%9}px">${ch}</i>`;$("sl").innerHTML=h;$("sl").className="s"+si()}
+let GB=null;
+function guide(p){const m=$("m");if(m.style.display=="flex"&&!m.querySelector(".gd"))GB=m.innerHTML;M(`<div class="gd"><h3>${GP[p][0]}</h3><p>${GP[p][1]}</p><small>${p+1}/${GP.length}</small></div>`+(p>0?`<button onclick="guide(${p-1})">◀ Précédent</button>`:"")+(p<GP.length-1?`<button class="pr" onclick="guide(${p+1})">Suivant ▶</button>`:"")+'<button onclick="gclose()">'+(GB?"↩️ Retour":"Fermer")+'</button>')}
+function gclose(){if(GB){$("m").innerHTML=GB;GB=null}else closeM()}
+let G3=null,G3Ready=false;
+const G3R=2.1;
+function g3Coords(t){return{lon:(t.x/600-.5)*Math.PI*2,lat:(.5-t.y/400)*Math.PI}}
+function g3Point(lat,lon,r){return new THREE.Vector3(r*Math.cos(lat)*Math.sin(lon),r*Math.sin(lat),r*Math.cos(lat)*Math.cos(lon))}
+const G3TerrainCache=new Map(),G3TerrainStyle={
+ grass:{colors:["#33492e","#52683a","#71834a"],roughness:.94,bump:.075,elevation:.004},
+ sand:{colors:["#806744","#a88a56","#c1a66e"],roughness:.98,bump:.06,elevation:.008},
+ water:{colors:["#17384a","#245465","#34717a"],roughness:.52,bump:.035,elevation:-.003},
+ rock:{colors:["#44494b","#68665d","#858071"],roughness:.88,bump:.11,elevation:.016}
+};
+function g3Biome(terrain){return terrain==="désert"?"sand":terrain==="marais"?"water":terrain==="mont"||terrain==="cité"?"rock":"grass"}
+function g3Terrain(t,i){
+ const type=g3Biome(t.ter),style=G3TerrainStyle[type],variant=(i*37+(t.cols||1)*11+Math.round(t.x))%4,key=`${type}|${t.o}|${variant}`;
+ if(G3TerrainCache.has(key))return G3TerrainCache.get(key);
+ let seed=((i+1)*7919+(t.o+1)*104729+(variant+1)*15485863)%2147483647;if(seed<1)seed=1;
+ const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+ const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
+ const bg=x.createLinearGradient(0,0,128,128);style.colors.forEach((v,j)=>bg.addColorStop(j/2,v));x.fillStyle=bg;x.fillRect(0,0,128,128);
+ for(let k=0;k<900;k++){x.globalAlpha=.08+rand()*.16;x.fillStyle=style.colors[rand()*style.colors.length|0];const r=.5+rand()*2.2;x.fillRect(rand()*128,rand()*128,r,r)}
+ x.globalAlpha=1;
+ if(type==="grass"){
+  for(let k=0;k<190;k++){const a=rand(),px=rand()*128,py=rand()*128;x.strokeStyle=a>.5?"#a4b86a":"#253c2b";x.globalAlpha=.12+rand()*.2;x.lineWidth=.5+rand();x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px-2,py-3,px+(rand()-.5)*6,py-4-rand()*5);x.stroke()}
+  if(t.ter==="forêt")for(let k=0;k<18;k++){const px=rand()*128,py=rand()*128,r=3+rand()*6;x.globalAlpha=.28+rand()*.22;x.fillStyle=rand()>.5?"#233d2c":"#789052";x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill()}
+ }else if(type==="sand"){
+  for(let k=0;k<13;k++){const y=k*11+rand()*7;x.globalAlpha=.15+rand()*.15;x.strokeStyle=k%2?"#e0c58a":"#5f4b35";x.lineWidth=1+rand()*2;x.beginPath();x.moveTo(0,y);x.quadraticCurveTo(42,y-7-rand()*6,78,y+rand()*5);x.quadraticCurveTo(108,y+6,128,y-3);x.stroke()}
+ }else if(type==="water"){
+  for(let k=0;k<24;k++){const y=rand()*128;x.globalAlpha=.12+rand()*.22;x.strokeStyle=k%3?"#8bc2c0":"#102d40";x.lineWidth=.6+rand()*1.5;x.beginPath();x.moveTo(rand()*10,y);x.bezierCurveTo(35,y-5,72,y+5,128,y-2);x.stroke()}
+ }else{
+  for(let k=0;k<34;k++){const px=rand()*128,py=rand()*128,r=6+rand()*18;x.globalAlpha=.08+rand()*.16;x.fillStyle=rand()>.5?"#c3bda5":"#252c32";x.beginPath();x.moveTo(px-r,py);x.lineTo(px-r*.2,py-r*.7);x.lineTo(px+r,py-r*.3);x.lineTo(px+r*.55,py+r*.8);x.lineTo(px-r*.65,py+r*.55);x.closePath();x.fill()}
+  if(t.ter==="cité"){x.globalAlpha=.18;x.strokeStyle="#d4c8a9";x.lineWidth=2;for(let y=10;y<128;y+=20){x.beginPath();x.moveTo(0,y);x.lineTo(128,y);x.stroke()}for(let y=20;y<128;y+=40){for(let px=0;px<128;px+=32){x.beginPath();x.moveTo(px,y-10);x.lineTo(px,y+10);x.stroke()}}}
+ }
+ x.globalAlpha=.17;x.fillStyle=F[t.o].c;x.fillRect(0,0,128,128);x.globalAlpha=1;
+ const hc=document.createElement("canvas");hc.width=hc.height=128;const h=hc.getContext("2d"),im=h.createImageData(128,128);
+ for(let p=0;p<im.data.length;p+=4){const n=116+rand()*34;im.data[p]=im.data[p+1]=im.data[p+2]=n;im.data[p+3]=255}h.putImageData(im,0,0);
+ h.globalAlpha=.25;h.strokeStyle="#f5f5f5";h.lineWidth=2;
+ if(type==="sand"||type==="water"){for(let y=8;y<128;y+=14){h.beginPath();h.moveTo(0,y);h.quadraticCurveTo(64,y-5,128,y+2);h.stroke()}}
+ else if(type==="rock"){for(let k=0;k<18;k++){const px=rand()*128,py=rand()*128;h.beginPath();h.moveTo(px,py);h.lineTo(px+8+rand()*20,py-10-rand()*14);h.lineTo(px+15+rand()*24,py+rand()*12);h.stroke()}}
+ else{for(let k=0;k<90;k++){const px=rand()*128,py=rand()*128;h.beginPath();h.moveTo(px,py);h.lineTo(px-2,py-3-rand()*5);h.stroke()}}
+ h.globalAlpha=1;
+ const map=new THREE.CanvasTexture(c),bumpMap=new THREE.CanvasTexture(hc);if(THREE.sRGBEncoding!==undefined)map.encoding=THREE.sRGBEncoding;map.needsUpdate=true;bumpMap.needsUpdate=true;
+ const result={key,type,map,bumpMap,roughness:style.roughness,bumpScale:style.bump,elevation:style.elevation};G3TerrainCache.set(key,result);return result
+}
+const G3_EARTH_TEXTURES=[
+ "https://raw.githubusercontent.com/turban/webgl-earth/master/images/2_no_clouds_4k.jpg",
+ "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"
+];
+const G3_CLOUD_TEXTURE="https://raw.githubusercontent.com/turban/webgl-earth/master/images/fair_clouds_4k.png";
+const G3_RELIEF_TEXTURE="https://raw.githubusercontent.com/turban/webgl-earth/master/images/elev_bump_4k.jpg";
+const G3_COUNTRIES_DATA="https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+const G3_TOPOJSON_SCRIPT="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js";
+function g3LoadTexture(url,onLoad,onError){
+ const loader=new THREE.TextureLoader();loader.setCrossOrigin("anonymous");
+ return loader.load(url,onLoad,undefined,onError)
+}
+function g3SurfaceTexture(onReady){
+ const c=document.createElement("canvas");c.width=512;c.height=256;const x=c.getContext("2d");
+ const bg=x.createLinearGradient(0,0,0,256);bg.addColorStop(0,"#18354d");bg.addColorStop(.5,"#0b2740");bg.addColorStop(1,"#061729");x.fillStyle=bg;x.fillRect(0,0,512,256);
+ const fallback=new THREE.CanvasTexture(c);let attempt=0;
+ const load=()=>g3LoadTexture(G3_EARTH_TEXTURES[attempt],texture=>{
+  if(THREE.sRGBEncoding!==undefined)texture.encoding=THREE.sRGBEncoding;
+  if(G3)texture.anisotropy=Math.min(8,G3.renderer.capabilities.getMaxAnisotropy());
+  onReady(texture)
+ },error=>{if(attempt+1<G3_EARTH_TEXTURES.length){attempt++;load()}else{console.error("Impossible de charger la texture terrestre",error);toast("Texture satellite indisponible : vérifiez la connexion")}});
+ load();return fallback
+}
+function g3CloudTexture(onReady){
+ const c=document.createElement("canvas");c.width=512;c.height=256;
+ const fallback=new THREE.CanvasTexture(c);
+ g3LoadTexture(G3_CLOUD_TEXTURE,texture=>{if(G3)texture.anisotropy=Math.min(8,G3.renderer.capabilities.getMaxAnisotropy());onReady(texture)},error=>{console.error("Impossible de charger la texture nuageuse",error)});
+ return fallback
+}
+function g3LoadCountryBorders(world){
+ const loadTopojson=()=>new Promise((resolve,reject)=>{
+  if(window.topojson)return resolve();
+  const script=document.createElement("script");script.src=G3_TOPOJSON_SCRIPT;script.onload=resolve;script.onerror=()=>reject(new Error("TopoJSON indisponible"));document.head.appendChild(script)
+ });
+ (async()=>{
+  try{
+   await loadTopojson();const response=await fetch(G3_COUNTRIES_DATA);if(!response.ok)throw new Error(`Chargement TopoJSON : HTTP ${response.status}`);
+   const topology=await response.json(),mesh=window.topojson.mesh(topology,topology.objects.countries,(a,b)=>a!==b),positions=[],rad= Math.PI/180,borderRadius=G3R+.052;
+   mesh.coordinates.forEach(line=>{for(let i=1;i<line.length;i++){
+    const c0=line[i-1],c1=line[i];if(Math.abs(c1[0]-c0[0])>180)continue;
+    const a=g3Point(c0[1]*rad,c0[0]*rad,1).normalize(),b=g3Point(c1[1]*rad,c1[0]*rad,1).normalize(),angle=Math.acos(THREE.MathUtils.clamp(a.dot(b),-1,1)),steps=Math.max(1,Math.ceil(angle/(Math.PI/180)));
+    const point=u=>angle<1e-6?a.clone():a.clone().multiplyScalar(Math.sin((1-u)*angle)/Math.sin(angle)).add(b.clone().multiplyScalar(Math.sin(u*angle)/Math.sin(angle))).normalize();
+    for(let j=0;j<steps;j++)positions.push(...point(j/steps).multiplyScalar(borderRadius).toArray(),...point((j+1)/steps).multiplyScalar(borderRadius).toArray())
+   }});
+   const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+   const borders=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color:0xe6edf5,transparent:true,opacity:.48,depthWrite:false}));
+   world.add(borders);if(G3)G3.countryBorders=borders
+  }catch(error){console.error("Impossible de charger les frontières nationales",error);toast("Frontières nationales indisponibles : vérifiez la connexion")}
+ })()
+}
+function g3Label(i){
+ const t=T[i],c=document.createElement("canvas");c.width=320;c.height=88;const x=c.getContext("2d");
+ x.fillStyle="rgba(7,14,25,.82)";x.strokeStyle="#d8b45d";x.lineWidth=3;
+ x.beginPath();x.roundRect(3,3,314,82,12);x.fill();x.stroke();
+ x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff0bd";x.font="bold 21px Georgia";
+ x.fillText((t.cap?"★ ":"")+t.n,160,29,294);x.fillStyle="#dbe7ff";x.font="bold 18px Arial";
+ x.fillText(`${F[t.o].n} · ${TI[t.ter]}`,160,60,294);
+ const texture=new THREE.CanvasTexture(c);texture.needsUpdate=true;return texture
+}
+const G3BadgeCache=new Map();
+function g3Badge(i){
+ const t=T[i],key=`${t.o}|${t.t}`;if(G3BadgeCache.has(key))return G3BadgeCache.get(key);
+ const c=document.createElement("canvas");c.width=96;c.height=96;const x=c.getContext("2d");
+ x.beginPath();x.arc(48,48,42,0,Math.PI*2);x.fillStyle=F[t.o].c;x.fill();x.lineWidth=5;x.strokeStyle="#f5ecd0";x.stroke();
+ x.textAlign="center";x.textBaseline="middle";x.font="bold 42px Arial";x.lineWidth=4;x.strokeStyle="#101522";x.strokeText(String(t.t),48,50);x.fillStyle="#fff";x.fillText(String(t.t),48,50);
+ const texture=new THREE.CanvasTexture(c);texture.needsUpdate=true;G3BadgeCache.set(key,texture);return texture
+}
+function g3Patch(i){
+ const t=T[i],{lat,lon}=g3Coords(t),dir=g3Point(lat,lon,1).normalize(),surface=g3Terrain(t,i),radius=G3R+.025+surface.elevation;
+ const arc=Math.cos(lat)*Math.PI/(t.cols||18)*1.005;
+ const east=new THREE.Vector3(Math.cos(lon),0,-Math.sin(lon));
+ const north=new THREE.Vector3(-Math.sin(lat)*Math.sin(lon),Math.cos(lat),-Math.sin(lat)*Math.cos(lon));
+ const center=dir.clone().multiplyScalar(radius),verts=[],uvVerts=[];
+ for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3,tangent=north.clone().multiplyScalar(Math.cos(a)).add(east.clone().multiplyScalar(Math.sin(a)));verts.push(dir.clone().multiplyScalar(Math.cos(arc)).add(tangent.multiplyScalar(Math.sin(arc))).multiplyScalar(radius));uvVerts.push([.5+.47*Math.sin(a),.5-.47*Math.cos(a)])}
+ const positions=[],shades=[],uvs=[];for(let k=0;k<6;k++){positions.push(center.x,center.y,center.z,verts[k].x,verts[k].y,verts[k].z,verts[(k+1)%6].x,verts[(k+1)%6].y,verts[(k+1)%6].z);shades.push(1,1,1,.78,.87,1,.78,.87,1);uvs.push(.5,.5,...uvVerts[k],...uvVerts[(k+1)%6])}
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geo.setAttribute("color",new THREE.Float32BufferAttribute(shades,3));geo.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));geo.computeVertexNormals();
+ const mat=new THREE.MeshStandardMaterial({map:surface.map,bumpMap:surface.bumpMap,bumpScale:surface.bumpScale,color:"#ffffff",vertexColors:true,side:THREE.DoubleSide,roughness:surface.roughness,metalness:.015,transparent:true,opacity:.38,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ const mesh=new THREE.Mesh(geo,mat);mesh.userData.index=i;mesh.userData.terrainKey=surface.key;
+ const borderGeo=new THREE.BufferGeometry().setFromPoints([...verts,verts[0]]);
+ const border=new THREE.LineLoop(borderGeo,new THREE.LineBasicMaterial({color:"#c8d6e5",transparent:true,opacity:.2,depthWrite:false}));
+ const label=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthTest:true,depthWrite:false}));
+ label.scale.set(.86,.24,1);label.position.copy(dir.clone().multiplyScalar(G3R+.38));
+ const badge=new THREE.Sprite(new THREE.SpriteMaterial({map:g3Badge(i),transparent:true,depthTest:true,depthWrite:false}));
+ badge.scale.set(.16,.16,1);badge.position.copy(dir.clone().multiplyScalar(G3R+.066));
+ return{mesh,border,label,badge,dir}
+}
+function g3Routes(){
+ const segs=10,pos=[],col=[];
+ E.forEach(([a,b])=>{const ca=g3Coords(T[a]),cb=g3Coords(T[b]),A=g3Point(ca.lat,ca.lon,1).normalize(),Bv=g3Point(cb.lat,cb.lon,1).normalize(),dot=THREE.MathUtils.clamp(A.dot(Bv),-1,1),ang=Math.acos(dot),pts=[];
+  for(let k=0;k<=segs;k++){const u=k/segs,v=ang<.001?A.clone():A.clone().multiplyScalar(Math.sin((1-u)*ang)/Math.sin(ang)).add(Bv.clone().multiplyScalar(Math.sin(u*ang)/Math.sin(ang)));pts.push(v.normalize().multiplyScalar(G3R+.072))}
+  for(let k=0;k<segs;k++){pos.push(...pts[k].toArray(),...pts[k+1].toArray());col.push(.45,.52,.62,.45,.52,.62)}
+ });
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+ const mesh=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.86,depthWrite:false}));return{mesh,geometry:geo,segs}
+}
+function g3Resize(){
+ if(!G3)return;const w=Math.max(1,G3.canvas.clientWidth),h=Math.max(1,G3.canvas.clientHeight);
+ G3.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));G3.renderer.setSize(w,h,false);G3.camera.aspect=w/h;G3.camera.updateProjectionMatrix()
+}
+function g3Build(){
+ const canvas=$("globe3d"),scene=new THREE.Scene();scene.background=new THREE.Color("#070d18");
+ const camera=new THREE.PerspectiveCamera(39,1,.1,80);camera.position.set(0,0,7.7);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvas.clientWidth||600,canvas.clientHeight||380,false);
+ if(THREE.ACESFilmicToneMapping!==undefined){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05}
+ const world=new THREE.Group();scene.add(world);
+ scene.add(new THREE.AmbientLight(0x9bacc3,.48));const sun=new THREE.DirectionalLight(0xffe6b2,2.35);sun.position.set(-4,3,6);scene.add(sun);
+ const globe=new THREE.Mesh(new THREE.SphereGeometry(G3R,96,64),new THREE.MeshStandardMaterial({roughness:.9,metalness:.015,bumpScale:.038}));world.add(globe);
+ globe.material.map=g3SurfaceTexture(texture=>{globe.material.map=texture;globe.material.needsUpdate=true;if(G3)G3.earthReady=true});globe.material.needsUpdate=true;
+ g3LoadTexture(G3_RELIEF_TEXTURE,texture=>{globe.material.bumpMap=texture;globe.material.bumpScale=.038;globe.material.needsUpdate=true;if(G3)G3.reliefReady=true},error=>{console.error("Impossible de charger le relief terrestre",error);toast("Relief satellite indisponible")});
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(G3R*1.035,64,48),new THREE.MeshBasicMaterial({color:0x397db9,transparent:true,opacity:.17,side:THREE.BackSide,depthWrite:false}));world.add(halo);
+ const cloudMaterial=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.54,depthWrite:false});
+ const cloud=new THREE.Mesh(new THREE.SphereGeometry(G3R*1.009,64,48),cloudMaterial);world.add(cloud);
+ cloudMaterial.map=g3CloudTexture(texture=>{cloudMaterial.map=texture;cloudMaterial.alphaMap=texture;cloudMaterial.needsUpdate=true;if(G3)G3.cloudReady=true});cloudMaterial.needsUpdate=true;
+ const stars=new Float32Array(1200*3);for(let i=0;i<1200;i++){const v=g3Point((Math.random()-.5)*Math.PI,Math.random()*Math.PI*2,18+Math.random()*18);stars[i*3]=v.x;stars[i*3+1]=v.y;stars[i*3+2]=v.z}
+ const starGeo=new THREE.BufferGeometry();starGeo.setAttribute("position",new THREE.BufferAttribute(stars,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xd7e2ee,size:.035,transparent:true,opacity:.72})));
+ for(let lat=-60;lat<=60;lat+=30){const pts=[];for(let lon=0;lon<=360;lon+=4)pts.push(g3Point(lat*Math.PI/180,lon*Math.PI/180,G3R+.006));world.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xc9b27a,transparent:true,opacity:.12})))}
+ for(let lon=0;lon<360;lon+=30){const pts=[];for(let lat=-88;lat<=88;lat+=3)pts.push(g3Point(lat*Math.PI/180,lon*Math.PI/180,G3R+.006));world.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xc9b27a,transparent:true,opacity:.09})))}
+ const tiles=T.map((_,i)=>g3Patch(i));tiles.forEach(q=>{world.add(q.mesh);world.add(q.border);world.add(q.label);world.add(q.badge)});
+ const routes=g3Routes();world.add(routes.mesh);g3LoadCountryBorders(world);
+ const start=g3Coords(T[0]);world.quaternion.setFromUnitVectors(g3Point(start.lat,start.lon,1).normalize(),new THREE.Vector3(0,0,1));
+ G3={canvas,scene,camera,renderer,world,globe,cloud,tiles,routes,countryBorders:null,earthReady:false,reliefReady:false,cloudReady:false,ray:new THREE.Raycaster(),mouse:new THREE.Vector2(),hover:-1,drag:null,down:null,frame:0};
+ G3Ready=true;canvas.style.display="block";$("map").style.visibility="hidden";g3Resize();g3Update();
+ canvas.addEventListener("pointerdown",e=>{G3.down={x:e.clientX,y:e.clientY,id:e.pointerId};G3.drag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId};canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener("pointermove",e=>{if(G3.drag&&G3.drag.id===e.pointerId){const dx=e.clientX-G3.drag.x,dy=e.clientY-G3.drag.y;if(Math.abs(e.clientX-G3.down.x)+Math.abs(e.clientY-G3.down.y)>5)G3.drag.moved=true;if(G3.drag.moved){G3.world.rotation.y+=dx*.008;G3.world.rotation.x=Math.max(-1.48,Math.min(1.48,G3.world.rotation.x+dy*.008))}G3.drag.x=e.clientX;G3.drag.y=e.clientY}else{const i=g3Hit(e);if(i!==G3.hover){G3.hover=i;g3Update()}}});
+ canvas.addEventListener("pointerup",e=>{const drag=G3.drag;G3.drag=null;if(drag&&!drag.moved){const i=g3Hit(e);if(i>=0)pick(i)}});
+ canvas.addEventListener("pointercancel",()=>{G3.drag=null});
+ canvas.addEventListener("wheel",e=>{e.preventDefault();camera.position.z=Math.max(4.5,Math.min(10,camera.position.z+e.deltaY*.004))},{passive:false});
+ if(window.ResizeObserver)new ResizeObserver(g3Resize).observe($("mw"));else addEventListener("resize",g3Resize);
+ const animate=()=>{if(!G3)return;G3.frame=requestAnimationFrame(animate);G3.cloud.rotation.y+=.00018;renderer.render(scene,camera)};animate()
+}
+function g3Hit(e){
+ if(!G3)return-1;const r=G3.canvas.getBoundingClientRect();G3.mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));G3.ray.setFromCamera(G3.mouse,G3.camera);
+ const hits=G3.ray.intersectObjects([...G3.tiles.map(q=>q.mesh),G3.globe],false);if(!hits.length||hits[0].object===G3.globe)return-1;return hits[0].object.userData.index
+}
+function g3Update(){
+ if(!G3)return;const selected=S.sel,targets=selected!=null&&T[selected].o==0?A[selected]:[],labelIndex=G3.hover>=0?G3.hover:selected;
+ G3.tiles.forEach((q,i)=>{const t=T[i],surface=g3Terrain(t,i),active=i===selected||targets.includes(i)||i===G3.hover,labelActive=i===labelIndex,countryEdge=A[i].some(j=>T[j].o!==t.o),color=new THREE.Color("#ffffff");if(q.mesh.userData.terrainKey!==surface.key){q.mesh.material.map=surface.map;q.mesh.material.bumpMap=surface.bumpMap;q.mesh.material.roughness=surface.roughness;q.mesh.material.bumpScale=surface.bumpScale;q.mesh.userData.terrainKey=surface.key;q.mesh.material.needsUpdate=true}if(i===selected)color.lerp(new THREE.Color("#ffe17b"),.24);else if(i===G3.hover)color.lerp(new THREE.Color("#fff1b4"),.18);else if(targets.includes(i))color.lerp(new THREE.Color("#f2c14e"),.16);q.mesh.material.color.copy(color);q.border.material.color.set(i===selected?"#ffe17b":targets.includes(i)?"#f2c14e":i===G3.hover?"#fff":countryEdge?"#f1d78d":"#c8d6e5");q.border.material.opacity=active ? .96 : countryEdge ? .48 : .19;q.label.visible=labelActive;q.label.material.opacity=labelActive?1:.84;q.badge.visible=t.t>0&&(t.o!==3||active);
+  const key=`${t.n}|${t.t}|${t.cap}|${t.ter}|${t.o}`;if(labelActive&&q.label.userData.key!==key){q.label.material.map?.dispose();q.label.material.map=g3Label(i);q.label.userData.key=key}
+  const badgeKey=`${t.t}|${t.o}`;if(q.badge.userData.key!==badgeKey){q.badge.material.map=g3Badge(i);q.badge.userData.key=badgeKey}
+ });
+ const colors=G3.routes.geometry.attributes.color;E.forEach(([a,b],i)=>{const c=new THREE.Color(T[a].o===T[b].o?"#bad8f4":"#ffd982");for(let k=0;k<G3.routes.segs;k++){const n=(i*G3.routes.segs+k)*2;colors.setXYZ(n,c.r,c.g,c.b);colors.setXYZ(n+1,c.r,c.g,c.b)}});colors.needsUpdate=true
+}
+function g3Boot(){
+ const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.async=true;
+ s.onload=()=>{try{if(window.THREE)g3Build()}catch(e){$("map").style.visibility="visible";$("globe3d").style.display="none";console.error("Globe 3D indisponible",e)}};
+ s.onerror=()=>{ $("map").style.visibility="visible";$("globe3d").style.display="none"; };
+ document.head.appendChild(s)
+}
+const render2D=render;render=function(){render2D();g3Update()};
+g3Boot();
+start();
+</script></body></html>
